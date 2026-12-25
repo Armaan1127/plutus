@@ -6,6 +6,10 @@ A full-stack personal finance application that helps users manage transactions, 
 
 Built with **React, FastAPI, and PostgreSQL**, Plutus features user authentication, interactive financial dashboards, and persistent, user-specific financial data.
 
+![Plutus spending breakdown and six-month trends](docs/dashboard.jpg)
+
+*Dashboard preview with six months of fictional transactions.*
+
 ## Features
 
 ### Authentication
@@ -142,13 +146,20 @@ Open `http://localhost:5173` in your browser.
 
 ## Testing
 
-The backend includes automated API tests covering core application functionality.
+From the backend directory, activate the virtual environment and install the dependencies above. Use a fresh disposable PostgreSQL database. The tests write records. Never use a production database.
 
-Run the tests from the backend directory:
+With local PostgreSQL running and permission to create databases, run the following in a Bash or Zsh terminal. The test database name includes the shell process ID. The environment settings apply only to the test command.
 
 ```bash
-pytest
+db="plutus_test_$"
+createdb -h localhost "$db" &&
+  DATABASE_URL="postgresql://localhost/$db" \
+  PLUTUS_TESTING=1 \
+  JWT_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')" \
+  python -m pytest -q tests/test_api.py
 ```
+
+The three tests cover account isolation, budgets and savings goals, prevention of duplicate recurring transactions, and CSV import and export. The disposable database remains available for inspecting results.
 
 ## Deployment
 
