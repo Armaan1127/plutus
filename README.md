@@ -1,7 +1,5 @@
 # Plutus — Personal Finance Dashboard
 
-**Live Demo:** https://plutus-ecru-pi.vercel.app
-
 A full-stack personal finance application that helps users manage transactions, analyze spending, create budgets, and track savings goals.
 
 Built with **React, FastAPI, and PostgreSQL**, Plutus features user authentication, interactive financial dashboards, and persistent, user-specific financial data.
